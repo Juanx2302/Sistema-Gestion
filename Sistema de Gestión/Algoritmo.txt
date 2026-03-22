@@ -1,0 +1,145 @@
+Problema: "Modernizar el sistema de gestión de la biblioteca utilizando Programación Orientada a Objetos en Python. 
+El sistema debe permitir registrar libros, usuarios, realizar préstamos y devoluciones, 
+y consultar el estado de los libros."
+
+Algoritmo:
+    1// Crear una clase Libro
+        Atributos: título, autor, estado (disponible/prestado)
+    2// Crear una clase Usuario
+        Atributos: nombre, ID, lista de libros prestados
+    3// Crear una clase Biblioteca
+        Atributos:
+            lista de libros
+            lista de usuarios
+    4// Funcionalidades de la biblioteca:
+        Registrar libro
+        Registrar usuario
+        Prestar libro:
+            verificar si está disponible
+            asignarlo al usuario
+            cambiar estado del libro
+        Devolver libro:
+            quitar del usuario
+            marcar como disponible
+        Consultar estado de libros
+    5// Programa principal:
+        Crear biblioteca
+        Ejecutar operaciones (alta, préstamo, devolución, consulta)
+
+Pseudocodigo:
+Inicio de programa
+    # 1. Definir clases
+        Clase Libro
+            Función inicializar(titulo, autor)
+                asignar titulo
+                asignar autor
+                disponible ← VERDADERO
+            Fin función
+            Función prestar()
+                SI disponible = VERDADERO ENTONCES
+                    disponible ← FALSO
+                SINO
+                    Mostrar mensaje: "El libro no está disponible"
+                FIN SI
+            Fin función
+            Función devolver()
+                disponible ← VERDADERO
+            Fin función
+        Fin Clase
+        Clase Usuario
+            Función inicializar(nombre, id)
+                asignar nombre
+                asignar id
+                libros_prestados ← lista vacía
+            Fin función
+
+            Función agregar_libro(libro)
+                agregar libro a libros_prestados
+            Fin función
+
+            Función devolver_libro(libro)
+                eliminar libro de libros_prestados
+            Fin función
+        Fin clase
+        Clase Biblioteca
+            Función inicializar()
+                libros ← lista vacía
+                usuarios ← lista vacía
+            Fin función
+            Función registrar_libro(libro)
+                agregar libro a libros
+            Fin función
+            Función registrar_usuario(usuario)
+                agregar usuario a usuarios
+            Fin función
+            Función prestar_libro(usuario, libro)
+                SI libro.disponible = VERDADERO ENTONCES
+                    libro.prestar()
+                    usuario.agregar_libro(libro)
+                    Mostrar mensaje: "Préstamo realizado"
+                SINO
+                    Mostrar mensaje: "Libro no disponible"
+                FIN SI
+            Fin función
+            Función devolver_libro(usuario, libro)
+                libro.devolver()
+                usuario.devolver_libro(libro)
+                Mostrar mensaje: "Devolución realizada"
+            Fin función
+            Función mostrar_estado_libros()
+                PARA cada libro EN libros HACER
+                    SI libro.disponible = VERDADERO ENTONCES
+                        Mostrar mensaje: libro.titulo " - Disponible"
+                    SINO
+                        Mostrar mensaje: libro.titulo " - Prestado"
+                    FIN SI
+                FIN PARA
+            Fin función
+        Fin clase
+    # 2. Crear biblioteca
+        biblioteca ← nueva Biblioteca()
+    # 3. Iniciar ciclo principal del sistema
+        MIENTRAS verdadero HACER
+            # 4. Mostrar menú
+                Mostrar mensaje: "1. Registrar libro"
+                Mostrar mensaje: "2. Registrar usuario"
+                Mostrar mensaje: "3. Prestar libro"
+                Mostrar mensaje: "4. Devolver libro"
+                Mostrar mensaje: "5. Ver estado de libros"
+                Mostrar mensaje: "6. Salir"
+            # 5. Pedir opción
+                Leer dato ingresado y asignarlo a opcion
+            # 6. Ejecutar opción elegida
+                SI opcion = 1 ENTONCES
+                    Mostrar mensaje: "Ingrese título del libro"
+                    Leer titulo
+                    Mostrar mensaje: "Ingrese autor del libro"
+                    Leer autor
+                    libro ← nuevo Libro(titulo, autor)
+                    biblioteca.registrar_libro(libro)
+                FIN SI
+                SI opcion = 2 ENTONCES
+                    Mostrar mensaje: "Ingrese nombre del usuario"
+                    Leer nombre
+                    Mostrar mensaje: "Ingrese ID del usuario"
+                    Leer id
+                    usuario ← nuevo Usuario(nombre, id)
+                    biblioteca.registrar_usuario(usuario)
+                FIN SI
+                SI opcion = 3 ENTONCES
+                    Mostrar mensaje: "Seleccionar usuario y libro (simplificado)"
+                    biblioteca.prestar_libro(usuario, libro)
+                FIN SI
+                SI opcion = 4 ENTONCES
+                    Mostrar mensaje: "Seleccionar usuario y libro (simplificado)"
+                    biblioteca.devolver_libro(usuario, libro)
+                FIN SI
+                SI opcion = 5 ENTONCES
+                    biblioteca.mostrar_estado_libros()
+                FIN SI
+                SI opcion = 6 ENTONCES
+                    Mostrar mensaje: "Fin del programa"
+                    SALIR del ciclo
+                FIN SI
+        FIN MIENTRAS
+Fin del programa
